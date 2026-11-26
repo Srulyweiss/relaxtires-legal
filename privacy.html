@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Relax Tires LLC</title>
+  <style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  line-height: 1.6;
+  color: #1a1a1a;
+  background: #fafafa;
+}
+header, main, footer {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+header {
+  padding-top: 1.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #d8d8d8;
+}
+.brand {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #444;
+  margin: 0 0 0.35rem;
+}
+nav {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+  margin: 0.75rem 0 0;
+}
+nav a { color: #0b57d0; margin-right: 1rem; }
+h1 { font-size: 1.85rem; line-height: 1.25; margin: 1.5rem 0 0.4rem; }
+.meta { color: #444; margin: 0 0 1.5rem; }
+h2 { font-size: 1.2rem; margin: 1.75rem 0 0.5rem; }
+p, ul { margin: 0 0 1rem; }
+ul { padding-left: 1.25rem; }
+li { margin: 0 0 0.35rem; }
+address { font-style: normal; margin: 0 0 1rem; }
+a { color: #0b57d0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+footer {
+  padding: 2rem 1.25rem 3rem;
+  color: #555;
+  font-size: 0.95rem;
+}
+  </style>
+</head>
+<body>
+  <header>
+    <p class="brand">Relax Tires LLC</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="privacy.html" aria-current="page">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Privacy Policy</h1>
+    
+    <p class="meta">Effective date: November 26, 2026</p>
+    <p>This policy describes how Relax Tires LLC (&ldquo;Relax Tires,&rdquo; &ldquo;we&rdquo;) handles information in the Relax Tires Accounting Connector (the &ldquo;Connector&rdquo;). The Connector is a private internal tool we use to connect our own QuickBooks Online company to our AI bookkeeping assistant. It is not a public product and is not offered to other businesses or to the public.</p>
+
+    <h2>Who it is for</h2>
+    <p>The Connector is used only by Relax Tires LLC and the people and systems we authorize, including our AI bookkeeping assistant. It does not have other users and does not collect information from the public.</p>
+
+    <h2>What information we use</h2>
+    <p>The Connector connects only to Relax Tires LLC&rsquo;s own QuickBooks Online company, with Intuit&rsquo;s accounting permission (<code>com.intuit.quickbooks.accounting</code>). It can read and write:</p>
+    <ul>
+      <li>accounts</li>
+      <li>vendors</li>
+      <li>bills and bill payments</li>
+      <li>purchases (expenses, checks, and credit-card purchases)</li>
+      <li>journal entries</li>
+    </ul>
+    <p>That bookkeeping data lives in our QuickBooks company. The Connector requests it from Intuit when we use the tool, and it can create or update those same kinds of records in QuickBooks on our behalf.</p>
+    <p>The Connector also stores a small amount of its own data:</p>
+    <ul>
+      <li>QuickBooks sign-in tokens (an access token, a refresh token, and the QuickBooks company id), so it can keep the connection without asking us to sign in on every use.</li>
+      <li>Mappings from the last four digits of a company debit or credit card to a QuickBooks bank or credit-card account. We store only those last four digits, the account, and whether the card is debit or credit. We do not store full card numbers. When QuickBooks returns a masked card number on a payment, the Connector keeps only the last four digits and drops the rest.</li>
+    </ul>
+    <p>A secret access token is also required to call the Connector. That token is stored as a Cloudflare Worker secret, not in the bookkeeping records.</p>
+
+    <h2>How we use it</h2>
+    <p>We use this information only to keep Relax Tires LLC&rsquo;s own books: looking up accounts and vendors, recording and reviewing bills, payments, purchases, and journal entries, and booking card payments to the right account.</p>
+    <p>We do not sell this information. We do not use it for advertising. We do not share it with third parties except the service providers the Connector runs on, as described below.</p>
+
+    <h2>Service providers</h2>
+    <p>The Connector is a Cloudflare Worker, hosted at <a href="https://relax-tires-qbo-mcp.relaxtires.workers.dev">https://relax-tires-qbo-mcp.relaxtires.workers.dev</a>. Its stored tokens and card mappings are kept in a Cloudflare Durable Object. QuickBooks Online is provided by Intuit. Those companies process information as needed to provide their services to us. Intuit also has its own terms and privacy policy for QuickBooks.</p>
+    <p>We do not send this information to anyone else.</p>
+
+    <h2>How long we keep it</h2>
+    <p>We do not have a fixed deletion schedule for the Connector&rsquo;s stored data. Sign-in tokens and card mappings stay in the Connector until we replace them (for example, by connecting QuickBooks again, which replaces the stored tokens) or until we delete them from the Connector. Temporary values used during a QuickBooks sign-in expire after a short time (about ten minutes) and are then removed.</p>
+    <p>Bookkeeping records themselves remain in our QuickBooks company under Intuit&rsquo;s practices and our own bookkeeping needs.</p>
+
+    <h2>Access</h2>
+    <p>Access to the Connector requires a secret token. The QuickBooks connection is created when an authorized person signs in to Intuit and chooses our company. Tokens are stored only after the Connector confirms the signed-in company is ours and is a U.S. company. There is no public sign-up.</p>
+
+    <h2>Changes</h2>
+    <p>If we change this policy, we will update this page and the effective date.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy or the Connector can be sent to:</p>
+    <address>
+      Relax Tires LLC<br>
+      158 Greycourt Rd<br>
+      Chester, NY 10918<br>
+      Email: <a href="mailto:relaxtires@gmail.com">relaxtires@gmail.com</a>
+    </address>
+
+  </main>
+  <footer>
+    <address>
+      Relax Tires LLC<br>
+      158 Greycourt Rd<br>
+      Chester, NY 10918<br>
+      <a href="mailto:relaxtires@gmail.com">relaxtires@gmail.com</a>
+    </address>
+  </footer>
+</body>
+</html>
